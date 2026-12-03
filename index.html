@@ -1,0 +1,233 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;600&display=swap" rel="stylesheet">
+
+<audio id="reproductor"></audio>
+
+<div style="
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-family: 'Onest', sans-serif;
+  user-select: none;
+  box-sizing: border-box;
+">
+  <!-- Vinilo giratorio -->
+  <img id="vinilo" src="https://github.com/milagrosguarido-max/musica-portfolio/blob/main/VINILO.png?raw=true" style="
+    position: absolute;
+    left: 0;
+    height: 96%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: contain;
+    z-index: 2;
+    animation: girar 5s linear infinite;
+    animation-play-state: paused;
+    pointer-events: none;
+  " />
+
+  <!-- Tarjeta con borde negro -->
+  <div style="
+    margin-left: 25%;
+    width: 75%;
+    height: 92%;
+    background: #F5F1E8;
+    border: 1.5px solid #222222;
+    border-radius: 16px;
+    padding: 9px 16px 8px 42px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  ">
+    <!-- Bloque de textos natural (sin huecos) -->
+    <div>
+      <div id="titulo" style="
+        font-family: 'Onest', sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 106%;
+        letter-spacing: 0%;
+        color: #222222;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      ">
+        Heart Made Up On You
+      </div>
+      <div id="artista" style="
+        font-family: 'Onest', sans-serif;
+        font-weight: 300;
+        font-size: 13px;
+        line-height: 106%;
+        letter-spacing: 0%;
+        color: #222222;
+        margin-top: 2px;
+      ">
+        R5
+      </div>
+    </div>
+
+    <!-- Controles centrados adentro sin tocar el borde inferior -->
+    <div style="display: flex; align-items: center; justify-content: space-between; padding-right: 4px; margin-top: 2px;">
+      <!-- Anterior -->
+      <button onclick="anterior()" style="background: none; border: none; cursor: pointer; padding: 2px; display: flex; align-items: center;" title="Anterior">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <line id="barraAnt" x1="2.5" y1="2.5" x2="2.5" y2="13.5" stroke="#94A83B" stroke-width="2" stroke-linecap="round"/>
+          <path id="triAnt" d="M13.5 2.8L5.2 8L13.5 13.2V2.8Z" fill="#F2B8C6" stroke="#F2B8C6" stroke-width="1.3" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <!-- Play / Pausa -->
+      <button id="circuloPlay" onclick="playPausa()" style="
+        width: 29px;
+        height: 29px;
+        border-radius: 50%;
+        border: 1.5px solid #94A83B;
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        flex-shrink: 0;
+      " title="Play / Pausa">
+        <svg id="iconoPlay" width="13" height="13" viewBox="0 0 16 16" fill="none" style="margin-left: 2px;">
+          <path id="triPlay" d="M3.5 2.5L13.5 8L3.5 13.5V2.5Z" fill="#F2B8C6" stroke="#F2B8C6" stroke-width="1.3" stroke-linejoin="round"/>
+        </svg>
+        <svg id="iconoPausa" width="13" height="13" viewBox="0 0 16 16" fill="none" style="display: none;">
+          <rect id="pausa1" x="3.5" y="2.5" width="3.2" height="11" rx="1" fill="#F2B8C6"/>
+          <rect id="pausa2" x="9.3" y="2.5" width="3.2" height="11" rx="1" fill="#F2B8C6"/>
+        </svg>
+      </button>
+
+      <!-- Siguiente -->
+      <button onclick="siguiente()" style="background: none; border: none; cursor: pointer; padding: 2px; display: flex; align-items: center;" title="Siguiente">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path id="triSig" d="M2.5 2.8L10.8 8L2.5 13.2V2.8Z" fill="#F2B8C6" stroke="#F2B8C6" stroke-width="1.3" stroke-linejoin="round"/>
+          <line id="barraSig" x1="13.5" y1="2.5" x2="13.5" y2="13.5" stroke="#94A83B" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+  }
+  @keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>
+
+<script>
+  const playlist = [
+    {
+      titulo: "Heart Made Up On You",
+      artista: "R5",
+      audio: "https://github.com/milagrosguarido-max/musica-portfolio/raw/refs/heads/main/R5%20-%20Heart%20Made%20Up%20On%20You%20(Official%20Lyric%20Video).mp3",
+      vinilo: "https://github.com/milagrosguarido-max/musica-portfolio/blob/main/VINILO.png?raw=true",
+      colorPrincipal: "#F2B8C6",
+      colorAcento: "#94A83B"
+    },
+    {
+      titulo: "She Will Be Loved",
+      artista: "Maroon 5",
+      audio: "https://github.com/milagrosguarido-max/musica-portfolio/raw/refs/heads/main/maroon-5-she-will-be-loved-official-music-video_PZiwkzPL.mp3",
+      vinilo: "https://github.com/milagrosguarido-max/musica-portfolio/blob/main/VINILO%202.png?raw=true",
+      colorPrincipal: "#94A83B",
+      colorAcento: "#F2B8C6"
+    },
+    {
+      titulo: "Houdini",
+      artista: "Dua Lipa",
+      audio: "https://github.com/milagrosguarido-max/musica-portfolio/raw/refs/heads/main/Dua%20Lipa%20-%20Houdini%20(Official%20Music%20Video).mp3",
+      vinilo: "https://github.com/milagrosguarido-max/musica-portfolio/blob/main/VINILO%203.png?raw=true",
+      colorPrincipal: "#1A7F9B",
+      colorAcento: "#F2B8C6"
+    }
+  ];
+
+  let indice = 0;
+  const audio = document.getElementById("reproductor");
+  const vinilo = document.getElementById("vinilo");
+  const titulo = document.getElementById("titulo");
+  const artista = document.getElementById("artista");
+  const iconoPlay = document.getElementById("iconoPlay");
+  const iconoPausa = document.getElementById("iconoPausa");
+
+  function aplicarColoresBotones(principal, acento) {
+    document.getElementById("triAnt").setAttribute("fill", principal);
+    document.getElementById("triAnt").setAttribute("stroke", principal);
+    document.getElementById("triPlay").setAttribute("fill", principal);
+    document.getElementById("triPlay").setAttribute("stroke", principal);
+    document.getElementById("pausa1").setAttribute("fill", principal);
+    document.getElementById("pausa2").setAttribute("fill", principal);
+    document.getElementById("triSig").setAttribute("fill", principal);
+    document.getElementById("triSig").setAttribute("stroke", principal);
+
+    document.getElementById("barraAnt").setAttribute("stroke", acento);
+    document.getElementById("circuloPlay").style.borderColor = acento;
+    document.getElementById("barraSig").setAttribute("stroke", acento);
+  }
+
+  function actualizarEstadoVisual(reproduciendo) {
+    if (reproduciendo) {
+      vinilo.style.animationPlayState = "running";
+      iconoPlay.style.display = "none";
+      iconoPausa.style.display = "block";
+    } else {
+      vinilo.style.animationPlayState = "paused";
+      iconoPlay.style.display = "block";
+      iconoPausa.style.display = "none";
+    }
+  }
+
+  function cargarCancion(i) {
+    audio.src = playlist[i].audio;
+    titulo.textContent = playlist[i].titulo;
+    artista.textContent = playlist[i].artista;
+    vinilo.src = playlist[i].vinilo;
+    aplicarColoresBotones(playlist[i].colorPrincipal, playlist[i].colorAcento);
+  }
+
+  cargarCancion(indice);
+
+  function playPausa() {
+    if (audio.paused) {
+      audio.play();
+      actualizarEstadoVisual(true);
+    } else {
+      audio.pause();
+      actualizarEstadoVisual(false);
+    }
+  }
+
+  function siguiente() {
+    indice = (indice + 1) % playlist.length;
+    cargarCancion(indice);
+    audio.play();
+    actualizarEstadoVisual(true);
+  }
+
+  function anterior() {
+    indice = (indice - 1 + playlist.length) % playlist.length;
+    cargarCancion(indice);
+    audio.play();
+    actualizarEstadoVisual(true);
+  }
+
+  audio.addEventListener("ended", siguiente);
+</script>
